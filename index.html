@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Infinity Energy - Propuesta Digital</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        infinity: {
+                            dark: '#0f172a',
+                            primary: '#10b981', // Emerald 500
+                            accent: '#3b82f6', // Blue 500
+                            surface: '#1e293b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #0f172a;
+            color: white;
+        }
+
+        /* Slide Transitions */
+        .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease-in-out, transform 0.7s ease-in-out;
+            pointer-events: none;
+            z-index: 0;
+            display: flex; /* Flex layout for centering content */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+            z-index: 10;
+        }
+
+        .slide.prev {
+            opacity: 0;
+            transform: translateY(-30px);
+            z-index: 0;
+        }
+
+        /* Staggered Animations for Children */
+        .slide.active .animate-in {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0; /* Start hidden */
+        }
+        
+        .slide.active .delay-100 { animation-delay: 0.1s; }
+        .slide.active .delay-200 { animation-delay: 0.2s; }
+        .slide.active .delay-300 { animation-delay: 0.3s; }
+        .slide.active .delay-400 { animation-delay: 0.4s; }
+        .slide.active .delay-500 { animation-delay: 0.5s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Ambient Background */
+        .ambient-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.2;
+            z-index: 0;
+        }
+
+        /* Progress Bar */
+        #progress-fill {
+            transition: height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Background Elements -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5"></div>
+        <div class="ambient-blob w-[500px] h-[500px] bg-infinity-primary top-[-10%] right-[-10%]"></div>
+        <div class="ambient-blob w-[400px] h-[400px] bg-infinity-accent bottom-[-10%] left-[-10%]"></div>
+        <div class="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-infinity-dark to-transparent"></div>
+        <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-infinity-dark to-transparent"></div>
+    </div>
+
+    <!-- Watermark -->
+    <div class="fixed top-8 left-8 z-50 opacity-50 mix-blend-screen pointer-events-none">
+        <span class="font-bold text-xl tracking-tighter">INFINITY ENERGY</span>
+    </div>
+
+    <!-- Navigation (Hidden on Intro) -->
+    <div id="navigation" class="fixed right-6 top-1/2 transform -translate-y-1/2 z-50 flex flex-col items-center gap-4 transition-opacity duration-500 opacity-0 pointer-events-none">
+        <button id="btn-prev" class="p-2 rounded-full bg-white/10 hover:bg-infinity-primary text-white transition-all duration-300">
+            <i data-lucide="chevron-up" class="w-6 h-6"></i>
+        </button>
+
+        <div class="h-32 w-1 bg-white/10 rounded-full relative overflow-hidden">
+            <div id="progress-fill" class="absolute top-0 left-0 w-full bg-infinity-primary h-0"></div>
+        </div>
+
+        <button id="btn-next" class="p-2 rounded-full bg-white/10 hover:bg-infinity-primary text-white transition-all duration-300">
+            <i data-lucide="chevron-down" class="w-6 h-6"></i>
+        </button>
+        
+        <div id="slide-counter" class="text-xs font-mono text-gray-400 mt-2">1 / 8</div>
+    </div>
+
+    <!-- Slides Container -->
+    <main id="slides-container" class="relative w-full h-screen z-10">
+
+        <!-- SLIDE 1: INTRO -->
+        <section class="slide active" id="slide-0">
+            <div class="text-center px-4 max-w-4xl animate-in delay-100">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-infinity-primary/20 border border-infinity-primary/30 text-infinity-primary mb-8 animate-in delay-200">
+                    <i data-lucide="zap" class="w-4 h-4 fill-current"></i>
+                    <span class="text-sm font-semibold tracking-wider uppercase">Propuesta Integral</span>
+                </div>
+
+                <h1 class="text-6xl md:text-8xl font-bold tracking-tight text-white mb-6 animate-in delay-300">
+                    Infinity <span class="text-transparent bg-clip-text bg-gradient-to-r from-infinity-primary to-infinity-accent">Energy</span>
+                </h1>
+                
+                <p class="text-xl md:text-2xl text-gray-300 font-light max-w-2xl mx-auto leading-relaxed mb-12 animate-in delay-400">
+                    Paquete Fundacional de Marca y Ecosistema Digital
+                </p>
+
+                <button onclick="goToNext()" class="group flex items-center gap-3 mx-auto bg-white text-infinity-dark px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-100 hover:scale-105 active:scale-95 transition-all animate-in delay-500">
+                    Comenzar Presentación
+                    <i data-lucide="arrow-right" class="group-hover:translate-x-1 transition-transform"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: PHILOSOPHY -->
+        <section class="slide" id="slide-1">
+            <div class="w-full px-8 md:px-24 max-w-7xl mx-auto">
+                <div class="animate-in delay-100">
+                    <h2 class="text-sm font-bold text-infinity-primary tracking-widest uppercase mb-4">La Esencia</h2>
+                    <h3 class="text-4xl md:text-5xl font-bold text-white mb-12 leading-tight">
+                        Más que distribución.<br />
+                        <span class="text-gray-400">Somos acompañamiento estratégico.</span>
+                    </h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <div class="bg-white/5 backdrop-blur-sm p-8 rounded-3xl border border-white/10 animate-in delay-200">
+                        <p class="text-2xl italic font-light text-gray-200 leading-relaxed">
+                            "Hacemos que nuestros aliados ganen más, vendan mejor, más rápido y con menos riesgo."
+                        </p>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4 animate-in delay-300">
+                            <div class="p-3 bg-green-500/20 rounded-lg text-green-400">
+                                <i data-lucide="trending-up" class="w-8 h-8"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-white">Rentabilidad</h4>
+                                <p class="text-gray-400">Ganas más dinero, vendes mejor.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4 animate-in delay-400">
+                            <div class="p-3 bg-blue-500/20 rounded-lg text-blue-400">
+                                <i data-lucide="zap" class="w-8 h-8"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-white">Velocidad</h4>
+                                <p class="text-gray-400">Procesos más rápidos y eficientes.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4 animate-in delay-500">
+                            <div class="p-3 bg-purple-500/20 rounded-lg text-purple-400">
+                                <i data-lucide="shield-check" class="w-8 h-8"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-white">Seguridad</h4>
+                                <p class="text-gray-400">Menos riesgo operativo y técnico.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: OBJECTIVE -->
+        <section class="slide" id="slide-2">
+            <div class="w-full px-8 md:px-24 max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                    
+                    <div class="animate-in delay-100">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-12 h-1 bg-infinity-primary"></div>
+                            <span class="text-infinity-primary font-bold tracking-wider">EL OBJETIVO</span>
+                        </div>
+                        
+                        <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
+                            Construir Autoridad Digital
+                        </h2>
+                        <p class="text-lg text-gray-300 mb-8 leading-relaxed">
+                            El objetivo no es solo tener un sitio web. Es construir una base sólida de marca y presencia digital que refleje su promesa con <span class="text-white font-semibold">coherencia, autoridad técnica y claridad comercial.</span>
+                        </p>
+
+                        <div class="flex flex-wrap gap-4">
+                            <div class="px-4 py-2 bg-white/5 rounded-lg border border-white/10 text-sm text-gray-300">
+                                Sistemas Residenciales
+                            </div>
+                            <div class="px-4 py-2 bg-white/5 rounded-lg border border-white/10 text-sm text-gray-300">
+                                Sistemas Comerciales
+                            </div>
+                            <div class="px-4 py-2 bg-white/5 rounded-lg border border-white/10 text-sm text-gray-300">
+                                Sistemas Industriales
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative animate-in delay-300">
+                        <div class="absolute inset-0 bg-gradient-to-r from-infinity-primary to-infinity-accent opacity-20 blur-3xl rounded-full"></div>
+                        <div class="relative bg-infinity-surface/50 backdrop-blur-xl border border-white/10 p-8 rounded-2xl grid grid-cols-2 gap-6">
+                            
+                            <div class="flex flex-col items-center text-center p-4 bg-white/5 rounded-xl hover:bg-white/10 transition-colors">
+                                <i data-lucide="search" class="text-infinity-primary mb-3 w-8 h-8"></i>
+                                <h3 class="font-semibold text-white">Investigación</h3>
+                                <p class="text-xs text-gray-400 mt-2">Análisis de competencia</p>
+                            </div>
+
+                            <div class="flex flex-col items-center text-center p-4 bg-white/5 rounded-xl hover:bg-white/10 transition-colors">
+                                <i data-lucide="layout" class="text-infinity-accent mb-3 w-8 h-8"></i>
+                                <h3 class="font-semibold text-white">Arquitectura</h3>
+                                <p class="text-xs text-gray-400 mt-2">Diseño UX/UI sólido</p>
+                            </div>
+
+                            <div class="flex flex-col items-center text-center p-4 bg-white/5 rounded-xl hover:bg-white/10 transition-colors">
+                                <i data-lucide="pen-tool" class="text-purple-400 mb-3 w-8 h-8"></i>
+                                <h3 class="font-semibold text-white">Copywriting</h3>
+                                <p class="text-xs text-gray-400 mt-2">Narrativa persuasiva</p>
+                            </div>
+
+                            <div class="flex flex-col items-center text-center p-4 bg-white/5 rounded-xl hover:bg-white/10 transition-colors">
+                                <i data-lucide="target" class="text-pink-400 mb-3 w-8 h-8"></i>
+                                <h3 class="font-semibold text-white">Estrategia</h3>
+                                <p class="text-xs text-gray-400 mt-2">Enfoque a conversión</p>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 4: SCOPE WEB & BRAND -->
+        <section class="slide" id="slide-3">
+            <div class="w-full px-6 md:px-16 max-w-7xl mx-auto pt-10">
+                <div class="text-center mb-10 animate-in delay-100">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white">Alcance: Identidad y Plataforma</h2>
+                    <p class="text-gray-400 mt-2">La base fundamental de la comunicación</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Web Dev Card -->
+                    <div class="bg-infinity-surface border border-white/10 rounded-2xl p-8 hover:border-infinity-primary/50 transition-all duration-300 group animate-in delay-200">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="p-3 rounded-full bg-blue-500/20 text-blue-400 group-hover:scale-110 transition-transform">
+                                <i data-lucide="globe" class="w-7 h-7"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white">1. Desarrollo Web Integral</h3>
+                        </div>
+                        
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-3 text-gray-300">
+                                <i data-lucide="check-circle" class="text-blue-500 mt-1 w-5 h-5 shrink-0"></i>
+                                <span>Home, Quiénes Somos, Soluciones, Beneficios</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-gray-300">
+                                <i data-lucide="check-circle" class="text-blue-500 mt-1 w-5 h-5 shrink-0"></i>
+                                <span>Servicios, Partners, Contacto</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-gray-300">
+                                <i data-lucide="check-circle" class="text-blue-500 mt-1 w-5 h-5 shrink-0"></i>
+                                <span>Optimización SEO básica y Mobile First</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-gray-300">
+                                <i data-lucide="check-circle" class="text-blue-500 mt-1 w-5 h-5 shrink-0"></i>
+                                <span>Integración de formulario y WhatsApp</span>
+                            </li>
+                        </ul>
+                        
+                        <div class="mt-6 p-4 bg-black/20 rounded-xl">
+                            <h4 class="text-sm font-semibold text-white mb-2">Secciones Estratégicas:</h4>
+                            <p class="text-xs text-gray-400">Peak Shaving, Time Shifting, Back Up, Off Grid, Bombeo Solar, etc.</p>
+                        </div>
+                    </div>
+
+                    <!-- Brand Identity Card -->
+                    <div class="bg-infinity-surface border border-white/10 rounded-2xl p-8 hover:border-infinity-primary/50 transition-all duration-300 group animate-in delay-300">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="p-3 rounded-full bg-purple-500/20 text-purple-400 group-hover:scale-110 transition-transform">
+                                <i data-lucide="palette" class="w-7 h-7"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white">2. Manual de Identidad</h3>
+                        </div>
+                        
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-3 text-gray-300">
+                                <i data-lucide="check-circle" class="text-purple-500 mt-1 w-5 h-5 shrink-0"></i>
+                                <span>Personalidad de marca y territorio narrativo</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-gray-300">
+                                <i data-lucide="check-circle" class="text-purple-500 mt-1 w-5 h-5 shrink-0"></i>
+                                <span>Propuesta de valor y tono de comunicación</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-gray-300">
+                                <i data-lucide="check-circle" class="text-purple-500 mt-1 w-5 h-5 shrink-0"></i>
+                                <span>Paleta cromática y tipografías</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-gray-300">
+                                <i data-lucide="check-circle" class="text-purple-500 mt-1 w-5 h-5 shrink-0"></i>
+                                <span>Lineamientos visuales para redes sociales</span>
+                            </li>
+                        </ul>
+
+                        <div class="mt-6 flex items-center gap-4 p-4 bg-black/20 rounded-xl border border-white/5">
+                            <div class="p-2 bg-white/10 rounded-lg">
+                                <i data-lucide="layout-template" class="text-white w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-white">Incluye Presentación Comercial</h4>
+                                <p class="text-xs text-gray-400">Diseño profesional editable para ventas.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: SCOPE MEDIA & LAUNCH -->
+        <section class="slide" id="slide-4">
+            <div class="w-full px-6 md:px-16 max-w-7xl mx-auto">
+                <div class="text-center mb-10 animate-in delay-100">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white">Alcance: Contenido y Lanzamiento</h2>
+                    <p class="text-gray-400 mt-2">Materiales de alto impacto para conversión</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    
+                    <!-- Video Card -->
+                    <div class="bg-gradient-to-b from-infinity-surface to-infinity-dark border border-white/10 rounded-2xl p-6 flex flex-col animate-in delay-200">
+                        <div class="w-12 h-12 rounded-lg bg-red-500/20 text-red-500 flex items-center justify-center mb-4">
+                            <i data-lucide="video" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Video Hero Institucional</h3>
+                        <p class="text-sm text-gray-400 mb-4 flex-grow">
+                            Producción audiovisual para web y presentaciones. Enfoque en Infinity Energy como socio técnico.
+                        </p>
+                        <ul class="text-sm text-gray-300 space-y-2">
+                            <li>• Conceptualización y Guion</li>
+                            <li>• Edición y Música</li>
+                            <li>• Adaptaciones verticales</li>
+                        </ul>
+                    </div>
+
+                    <!-- Social Card -->
+                    <div class="bg-gradient-to-b from-infinity-surface to-infinity-dark border border-white/10 rounded-2xl p-6 flex flex-col animate-in delay-300">
+                        <div class="w-12 h-12 rounded-lg bg-pink-500/20 text-pink-500 flex items-center justify-center mb-4">
+                            <i data-lucide="share-2" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Canales Digitales</h3>
+                        <p class="text-sm text-gray-400 mb-4 flex-grow">
+                            Apertura y homologación profesional para que todos los canales hablen el mismo idioma.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs px-2 py-1 bg-white/10 rounded">Instagram</span>
+                            <span class="text-xs px-2 py-1 bg-white/10 rounded">LinkedIn</span>
+                            <span class="text-xs px-2 py-1 bg-white/10 rounded">Facebook</span>
+                            <span class="text-xs px-2 py-1 bg-white/10 rounded">Google</span>
+                        </div>
+                        <ul class="text-sm text-gray-300 space-y-2">
+                            <li>• Optimización de biografías</li>
+                            <li>• Diseño de portadas</li>
+                        </ul>
+                    </div>
+
+                    <!-- Launch Card -->
+                    <div class="bg-gradient-to-b from-infinity-surface to-infinity-dark border border-white/10 rounded-2xl p-6 flex flex-col animate-in delay-400">
+                        <div class="w-12 h-12 rounded-lg bg-infinity-primary/20 text-infinity-primary flex items-center justify-center mb-4">
+                            <i data-lucide="rocket" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Contenido de Lanzamiento</h3>
+                        <p class="text-sm text-gray-400 mb-4 flex-grow">
+                            Publicaciones tipo "Pinned Content" para generar un primer impacto sólido.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="bg-white/5 p-2 rounded border-l-2 border-infinity-primary">
+                                <p class="text-xs text-white">1. Post Estático Institucional</p>
+                            </div>
+                            <div class="bg-white/5 p-2 rounded border-l-2 border-infinity-primary">
+                                <p class="text-xs text-white">2. Carrusel de Beneficios</p>
+                            </div>
+                            <div class="bg-white/5 p-2 rounded border-l-2 border-infinity-primary">
+                                <p class="text-xs text-white">3. Video Corto Institucional</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 6: TIMELINE -->
+        <section class="slide" id="slide-5">
+            <div class="w-full px-6 md:px-16 max-w-7xl mx-auto">
+                <div class="text-center mb-12 animate-in delay-100">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white flex items-center justify-center gap-3">
+                        <i data-lucide="calendar-clock" class="text-infinity-primary w-8 h-8"></i>
+                        Metodología y Fases
+                    </h2>
+                </div>
+
+                <div class="relative">
+                    <!-- Horizontal Line for Desktop -->
+                    <div class="absolute top-8 left-0 w-full h-1 bg-white/10 hidden md:block rounded-full"></div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                        
+                        <!-- Week 1 -->
+                        <div class="relative group animate-in delay-200">
+                            <div class="hidden md:block absolute top-6 left-1/2 transform -translate-x-1/2 w-5 h-5 bg-infinity-dark border-4 border-infinity-primary rounded-full z-10 group-hover:scale-125 transition-transform duration-300"></div>
+                            <div class="bg-white/5 border border-white/10 hover:bg-white/10 hover:border-infinity-primary/50 transition-all duration-300 p-6 rounded-2xl md:mt-12 h-full">
+                                <span class="text-infinity-primary text-xs font-bold tracking-wider uppercase mb-2 block">Semana 1</span>
+                                <h3 class="text-lg font-bold text-white mb-4 h-12 leading-tight">Investigación y Fundamentos</h3>
+                                <ul class="space-y-2 text-gray-400 text-sm">
+                                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-gray-500 rounded-full"></span>Kickoff</li>
+                                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-gray-500 rounded-full"></span>Análisis competencia</li>
+                                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-gray-500 rounded-full"></span>Definición arquitectura</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Week 2 -->
+                        <div class="relative group animate-in delay-300">
+                            <div class="hidden md:block absolute top-6 left-1/2 transform -translate-x-1/2 w-5 h-5 bg-infinity-dark border-4 border-infinity-primary rounded-full z-10 group-hover:scale-125 transition-transform duration-300"></div>
+                            <div class="bg-white/5 border border-white/10 hover:bg-white/10 hover:border-infinity-primary/50 transition-all duration-300 p-6 rounded-2xl md:mt-12 h-full">
+                                <span class="text-infinity-primary text-xs font-bold tracking-wider uppercase mb-2 block">Semana 2</span>
+                                <h3 class="text-lg font-bold text-white mb-4 h-12 leading-tight">Identidad y Narrativa</h3>
+                                <ul class="space-y-2 text-gray-400 text-sm">
+                                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-gray-500 rounded-full"></span>Manual de identidad</li>
+                                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-gray-500 rounded-full"></span>Territorio narrativo</li>
+                                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-gray-500 rounded-full"></span>Homologación canales</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Week 3 -->
+                        <div class="relative group animate-in delay-400">
+                            <div class="hidden md:block absolute top-6 left-1/2 transform -translate-x-1/2 w-5 h-5 bg-infinity-dark border-4 border-infinity-primary rounded-full z-10 group-hover:scale-125 transition-transform duration-300"></div>
+                            <div class="bg-white/5 border border-white/10 hover:bg-white/10 hover:border-infinity-primary/50 transition-all duration-300 p-6 rounded-2xl md:mt-12 h-full">
+                                <span class="text-infinity-primary text-xs font-bold tracking-wider uppercase mb-2 block">Semana 3</span>
+                                <h3 class="text-lg font-bold text-white mb-4 h-12 leading-tight">Desarrollo Web</h3>
+                                <ul class="space-y-2 text-gray-400 text-sm">
+                                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-gray-500 rounded-full"></span>Diseño UI</li>
+                                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-gray-500 rounded-full"></span>Implementación</li>
+                                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-gray-500 rounded-full"></span>Integraciones</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Week 4 & 5 -->
+                        <div class="relative group animate-in delay-500">
+                            <div class="hidden md:block absolute top-6 left-1/2 transform -translate-x-1/2 w-5 h-5 bg-infinity-dark border-4 border-infinity-primary rounded-full z-10 group-hover:scale-125 transition-transform duration-300"></div>
+                            <div class="bg-white/5 border border-white/10 hover:bg-white/10 hover:border-infinity-primary/50 transition-all duration-300 p-6 rounded-2xl md:mt-12 h-full">
+                                <span class="text-infinity-primary text-xs font-bold tracking-wider uppercase mb-2 block">Sem 4 & 5</span>
+                                <h3 class="text-lg font-bold text-white mb-4 h-12 leading-tight">Producción y Lanzamiento</h3>
+                                <ul class="space-y-2 text-gray-400 text-sm">
+                                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-gray-500 rounded-full"></span>Video institucional</li>
+                                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-gray-500 rounded-full"></span>Publicación web</li>
+                                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-gray-500 rounded-full"></span>Activación de redes</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 7: FUTURE VISION -->
+        <section class="slide" id="slide-6">
+            <div class="w-full px-6 md:px-12 max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6 animate-in delay-100">
+                    <div>
+                        <div class="inline-block px-3 py-1 mb-3 rounded-full bg-infinity-accent/20 text-infinity-accent text-xs font-bold uppercase tracking-wider">
+                            Fase 2 (Recomendada)
+                        </div>
+                        <h2 class="text-3xl md:text-5xl font-bold text-white">Visión Estratégica</h2>
+                    </div>
+                    <p class="text-gray-400 max-w-md text-sm md:text-base">
+                        Evolucionar de la "presencia" hacia un <span class="text-white font-semibold">ecosistema automatizado</span> que genere oportunidades constantes.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                    
+                    <div class="bg-white/5 border border-white/5 hover:bg-gradient-to-br hover:from-white/10 hover:to-infinity-accent/10 hover:border-infinity-accent/30 p-4 md:p-6 rounded-2xl group transition-all duration-300 animate-in delay-200">
+                        <div class="mb-4 text-gray-400 group-hover:text-infinity-accent transition-colors">
+                            <i data-lucide="database" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white leading-tight mb-1">ERP Odoo</h3>
+                        <p class="text-xs text-infinity-primary uppercase font-bold mb-3">Integración</p>
+                        <div class="space-y-1">
+                            <p class="text-[10px] md:text-xs text-gray-500 group-hover:text-gray-300"> • Canalización de leads</p>
+                            <p class="text-[10px] md:text-xs text-gray-500 group-hover:text-gray-300"> • Seguimiento automatizado</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/5 border border-white/5 hover:bg-gradient-to-br hover:from-white/10 hover:to-infinity-accent/10 hover:border-infinity-accent/30 p-4 md:p-6 rounded-2xl group transition-all duration-300 animate-in delay-300">
+                        <div class="mb-4 text-gray-400 group-hover:text-infinity-accent transition-colors">
+                            <i data-lucide="filter" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white leading-tight mb-1">Funnels</h3>
+                        <p class="text-xs text-infinity-primary uppercase font-bold mb-3">Automáticos</p>
+                        <div class="space-y-1">
+                            <p class="text-[10px] md:text-xs text-gray-500 group-hover:text-gray-300"> • Landing pages específicas</p>
+                            <p class="text-[10px] md:text-xs text-gray-500 group-hover:text-gray-300"> • Secuencias de nutrición</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/5 border border-white/5 hover:bg-gradient-to-br hover:from-white/10 hover:to-infinity-accent/10 hover:border-infinity-accent/30 p-4 md:p-6 rounded-2xl group transition-all duration-300 animate-in delay-400">
+                        <div class="mb-4 text-gray-400 group-hover:text-infinity-accent transition-colors">
+                            <i data-lucide="message-square" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white leading-tight mb-1">Chatbot</h3>
+                        <p class="text-xs text-infinity-primary uppercase font-bold mb-3">Inteligente</p>
+                        <div class="space-y-1">
+                            <p class="text-[10px] md:text-xs text-gray-500 group-hover:text-gray-300"> • Atención inmediata</p>
+                            <p class="text-[10px] md:text-xs text-gray-500 group-hover:text-gray-300"> • Filtrado de prospectos</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/5 border border-white/5 hover:bg-gradient-to-br hover:from-white/10 hover:to-infinity-accent/10 hover:border-infinity-accent/30 p-4 md:p-6 rounded-2xl group transition-all duration-300 animate-in delay-500">
+                        <div class="mb-4 text-gray-400 group-hover:text-infinity-accent transition-colors">
+                            <i data-lucide="calculator" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white leading-tight mb-1">Cotizador</h3>
+                        <p class="text-xs text-infinity-primary uppercase font-bold mb-3">En Línea</p>
+                        <div class="space-y-1">
+                            <p class="text-[10px] md:text-xs text-gray-500 group-hover:text-gray-300"> • Simular soluciones</p>
+                            <p class="text-[10px] md:text-xs text-gray-500 group-hover:text-gray-300"> • Acelerar intención de compra</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/5 border border-white/5 hover:bg-gradient-to-br hover:from-white/10 hover:to-infinity-accent/10 hover:border-infinity-accent/30 p-4 md:p-6 rounded-2xl group transition-all duration-300 animate-in delay-600">
+                        <div class="mb-4 text-gray-400 group-hover:text-infinity-accent transition-colors">
+                            <i data-lucide="megaphone" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white leading-tight mb-1">Ads</h3>
+                        <p class="text-xs text-infinity-primary uppercase font-bold mb-3">Segmentados</p>
+                        <div class="space-y-1">
+                            <p class="text-[10px] md:text-xs text-gray-500 group-hover:text-gray-300"> • Google & Meta Ads</p>
+                            <p class="text-[10px] md:text-xs text-gray-500 group-hover:text-gray-300"> • Leads calificados</p>
+                        </div>
+                    </div>
+
+                </div>
+                
+                <div class="mt-8 text-center animate-in delay-700">
+                    <p class="text-gray-500 text-sm">Objetivo Final: Convertir tráfico en oportunidades reales y medibles.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 8: INVESTMENT -->
+        <section class="slide" id="slide-7">
+            <div class="w-full flex flex-col items-center justify-center px-4">
+                <div class="w-full max-w-4xl bg-gradient-to-b from-infinity-surface to-infinity-dark border border-white/10 rounded-3xl p-8 md:p-12 text-center shadow-2xl relative overflow-hidden animate-in delay-100">
+                    
+                    <!-- Decorative Glow -->
+                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-full h-1 bg-gradient-to-r from-transparent via-infinity-primary to-transparent"></div>
+                    <div class="absolute -top-24 left-1/2 transform -translate-x-1/2 w-64 h-64 bg-infinity-primary/20 blur-[100px] rounded-full"></div>
+
+                    <h2 class="text-2xl text-gray-400 font-light mb-2">Inversión Total</h2>
+                    
+                    <div class="flex items-center justify-center gap-2 mb-8 animate-in delay-200">
+                        <span class="text-6xl md:text-8xl font-bold text-white tracking-tighter">$22,000</span>
+                        <span class="text-xl md:text-2xl text-gray-500 self-end mb-4 font-bold">MXN</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto mb-10 text-left animate-in delay-300">
+                        <div class="flex items-center gap-3 p-3 bg-white/5 rounded-lg">
+                            <div class="bg-infinity-primary/20 p-1 rounded-full"><i data-lucide="check" class="w-3.5 h-3.5 text-infinity-primary"></i></div>
+                            <span class="text-gray-300 text-sm md:text-base font-medium">Desarrollo Web Integral</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-white/5 rounded-lg">
+                            <div class="bg-infinity-primary/20 p-1 rounded-full"><i data-lucide="check" class="w-3.5 h-3.5 text-infinity-primary"></i></div>
+                            <span class="text-gray-300 text-sm md:text-base font-medium">Manual de Identidad Visual</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-white/5 rounded-lg">
+                            <div class="bg-infinity-primary/20 p-1 rounded-full"><i data-lucide="check" class="w-3.5 h-3.5 text-infinity-primary"></i></div>
+                            <span class="text-gray-300 text-sm md:text-base font-medium">Video Institucional (Hero)</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-white/5 rounded-lg">
+                            <div class="bg-infinity-primary/20 p-1 rounded-full"><i data-lucide="check" class="w-3.5 h-3.5 text-infinity-primary"></i></div>
+                            <span class="text-gray-300 text-sm md:text-base font-medium">Homologación de Redes</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-white/5 rounded-lg">
+                            <div class="bg-infinity-primary/20 p-1 rounded-full"><i data-lucide="check" class="w-3.5 h-3.5 text-infinity-primary"></i></div>
+                            <span class="text-gray-300 text-sm md:text-base font-medium">Presentación Comercial</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-white/5 rounded-lg">
+                            <div class="bg-infinity-primary/20 p-1 rounded-full"><i data-lucide="check" class="w-3.5 h-3.5 text-infinity-primary"></i></div>
+                            <span class="text-gray-300 text-sm md:text-base font-medium">Estrategia de Lanzamiento</span>
+                        </div>
+                    </div>
+
+                    <a 
+                        href="https://wa.me/525558788452?text=Hola%2C%20estoy%20listo%20para%20comenzar%20la%20transformaci%C3%B3n%20digital%20de%20Infinity%20Energy." 
+                        target="_blank"
+                        class="inline-block w-full md:w-auto px-12 py-4 bg-white text-infinity-dark font-bold text-lg rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all animate-in delay-500"
+                    >
+                        Comenzar Transformación
+                    </a>
+                    
+                    <p class="mt-6 text-sm text-gray-500 animate-in delay-500">
+                        Infinity Energy: Aliado estratégico para un futuro energético.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Init Lucide Icons
+        lucide.createIcons();
+
+        // State
+        const TOTAL_SLIDES = 8;
+        let currentSlide = 0;
+        let isScrolling = false;
+
+        // Elements
+        const slides = Array.from({ length: TOTAL_SLIDES }, (_, i) => document.getElementById(`slide-${i}`));
+        const nav = document.getElementById('navigation');
+        const progressFill = document.getElementById('progress-fill');
+        const slideCounter = document.getElementById('slide-counter');
+        const btnNext = document.getElementById('btn-next');
+        const btnPrev = document.getElementById('btn-prev');
+
+        // Functions
+        function updateSlides() {
+            // Update Slide Visibility
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active', 'prev');
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                } else if (index < currentSlide) {
+                    slide.classList.add('prev');
+                }
+            });
+
+            // Update Navigation UI
+            if (currentSlide === 0) {
+                nav.classList.remove('opacity-100', 'pointer-events-auto');
+                nav.classList.add('opacity-0', 'pointer-events-none');
+            } else {
+                nav.classList.remove('opacity-0', 'pointer-events-none');
+                nav.classList.add('opacity-100', 'pointer-events-auto');
+            }
+
+            // Update Progress
+            const progress = ((currentSlide) / (TOTAL_SLIDES - 1)) * 100;
+            progressFill.style.height = `${progress}%`;
+            slideCounter.textContent = `${currentSlide + 1} / ${TOTAL_SLIDES}`;
+
+            // Update Buttons State
+            btnPrev.disabled = currentSlide === 0;
+            btnPrev.style.opacity = currentSlide === 0 ? '0.2' : '1';
+            btnPrev.style.cursor = currentSlide === 0 ? 'not-allowed' : 'pointer';
+
+            btnNext.disabled = currentSlide === TOTAL_SLIDES - 1;
+            btnNext.style.opacity = currentSlide === TOTAL_SLIDES - 1 ? '0.2' : '1';
+            btnNext.style.cursor = currentSlide === TOTAL_SLIDES - 1 ? 'not-allowed' : 'pointer';
+        }
+
+        function goToNext() {
+            if (currentSlide < TOTAL_SLIDES - 1) {
+                currentSlide++;
+                updateSlides();
+            }
+        }
+
+        function goToPrev() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlides();
+            }
+        }
+
+        // Listeners
+        btnNext.addEventListener('click', goToNext);
+        btnPrev.addEventListener('click', goToPrev);
+
+        // Wheel Support
+        window.addEventListener('wheel', (e) => {
+            if (isScrolling) return;
+
+            if (Math.abs(e.deltaY) > 30) {
+                isScrolling = true;
+                if (e.deltaY > 0) {
+                    goToNext();
+                } else {
+                    goToPrev();
+                }
+                setTimeout(() => isScrolling = false, 1000); // Cooldown
+            }
+        });
+
+        // Keyboard Support
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown' || e.key === 'ArrowRight') goToNext();
+            if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') goToPrev();
+        });
+
+        // Initialize
+        updateSlides();
+    </script>
+</body>
+</html>
